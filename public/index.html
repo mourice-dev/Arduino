@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Environment AI Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>🌱 Smart Environment AI Dashboard</h1>
+    <p class="subtitle">
+      Real-time sensor monitoring + AI assistant (Gemini) recommendations
+    </p>
+
+    <div class="card">
+      <h2>Environment Overview (DHT11 Sensor)</h2>
+
+      <!-- Sensor values section: numeric values + gauge bars -->
+      <div class="sensor-row">
+        <!-- Temperature Metric -->
+        <div class="metric">
+          <div class="metric-header">
+            <span>Temperature</span>
+            <span id="tempValue" class="metric-value">-- °C</span>
+          </div>
+          <div class="meter-bg">
+            <div id="tempBar" class="meter-fill"></div>
+          </div>
+          <p class="metric-note" id="tempNote">Waiting for data...</p>
+        </div>
+
+        <!-- Humidity Metric -->
+        <div class="metric">
+          <div class="metric-header">
+            <span>Humidity</span>
+            <span id="humValue" class="metric-value">-- %</span>
+          </div>
+          <div class="meter-bg">
+            <div id="humBar" class="meter-fill"></div>
+          </div>
+          <p class="metric-note" id="humNote">Waiting for data...</p>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-row">
+        <button id="refreshBtn">🔄 Refresh Sensor Data</button>
+        <button id="gptBtn">🤖 Get AI Recommendation</button>
+      </div>
+
+      <!-- AI Output Section -->
+      <div class="ai-block">
+        <h3>🤖 AI Analysis</h3>
+        <div id="recommendation" class="recommendation">
+          Click “Get AI Recommendation” to see the AI assistant’s advice.
+        </div>
+        <p class="powered">Powered by Google Gemini (OpenAI-compatible API)</p>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
